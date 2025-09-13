@@ -1,0 +1,54 @@
+# Proyecto: Registro_Adquirir_Conocimiento
+# Materia: Sistemas Expertos - 7mo Ingeniería Mecatrónica
+# Descripción:
+# Módulo de adquisición del conocimiento con un chat sencillo.
+# El sistema responde con frases precargadas y permite
+# registrar nuevo conocimiento si no encuentra coincidencia.
+
+# Base de conocimiento inicial
+base_conocimiento = {
+    "hola": "¡Hola! ¿Cómo estás?",
+    "como estas": "Estoy bien, gracias por preguntar. ¿Y tú?",
+    "de que te gustaria hablar": "Podemos hablar de tecnología, sistemas expertos o lo que quieras."
+}
+
+def normalizar_texto(texto):
+    """
+    Normaliza el texto quitando mayúsculas y espacios extra
+    para que las búsquedas sean más consistentes.
+    """
+    return texto.strip().lower()
+
+def adquirir_conocimiento(pregunta):
+    """
+    Permite al usuario registrar una nueva respuesta
+    cuando no existe en la base de conocimiento.
+    """
+    print(f"No sé cómo responder a: '{pregunta}' 🤔")
+    nueva_respuesta = input("Por favor, ingresa la respuesta que debo aprender: ")
+    base_conocimiento[normalizar_texto(pregunta)] = nueva_respuesta
+    print("¡Gracias! He aprendido algo nuevo. ✅")
+
+def chat():
+    """
+    Inicia el chat interactivo con el usuario.
+    """
+    print("=== Bienvenido al Chat de Adquisición de Conocimiento ===")
+    print("Escribe 'salir' para terminar la conversación.\n")
+
+    while True:
+        entrada = input("Tú: ")
+        entrada_norm = normalizar_texto(entrada)
+
+        if entrada_norm == "salir":
+            print("Chat finalizado. ¡Hasta luego!")
+            break
+
+        if entrada_norm in base_conocimiento:
+            print("Bot:", base_conocimiento[entrada_norm])
+        else:
+            adquirir_conocimiento(entrada)
+
+# Punto de entrada
+if __name__ == "__main__":
+    chat()
